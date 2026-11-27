@@ -1,0 +1,18 @@
+services:
+  novaplay:
+    build: .
+    container_name: novaplay
+    ports:
+      - "3000:3000"
+    environment:
+      # 站长后台 /admin 的登录密码，部署前请改成自己的
+      - ADMIN_PASSWORD=admin2026
+      # RAWG API key 可留空，之后在网页后台"站长设置"里填
+      - RAWG_API_KEY=
+    volumes:
+      # 数据库持久化：容器删除重建，数据不丢
+      - novaplay-data:/app/db
+    restart: unless-stopped
+
+volumes:
+  novaplay-data:

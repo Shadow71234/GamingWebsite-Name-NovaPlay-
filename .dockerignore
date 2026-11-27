@@ -1,0 +1,14 @@
+node_modules
+.next
+db/*.db
+db/*.db-journal
+.env
+.env.*
+!.env.example
+.git
+docs
+*.md
+!README.md
+*.log
+.DS_Store
+start-windows.bat

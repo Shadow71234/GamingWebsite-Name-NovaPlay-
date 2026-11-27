@@ -1,0 +1,18 @@
+# Render 一键部署蓝图：仓库页 https://render.com/deploy?repo=你的仓库地址
+# 说明：free 套餐不支持持久磁盘，重新部署会重置数据；
+#       需要数据长期保存，把 plan 改为 starter 并取消下面 disk 注释（约 $7/月）
+services:
+  - type: web
+    name: novaplay
+    runtime: docker
+    plan: free
+    # plan: starter
+    # disk:
+    #   name: novaplay-db
+    #   mountPath: /app/db
+    #   sizeGB: 1
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false   # 部署时在网页上填写
+      - key: RAWG_API_KEY
+        sync: false   # 可留空，之后在网页后台填写
