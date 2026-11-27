@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# next.js
+.next/
+out/
+build/
+
+# env files — 永远不要把密钥提交到仓库
+.env
+.env.*
+!.env.example
+
+# database
+db/*.db
+db/*.db-journal
+
+# logs & misc
+*.log
+.DS_Store
+*.pem
+*.tsbuildinfo
+next-env.d.ts
+
+# editors / OS
+.vscode/
+.idea/
+.claude/
